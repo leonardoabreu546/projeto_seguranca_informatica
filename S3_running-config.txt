@@ -10,6 +10,10 @@ enable secret 5 $1$mERr$WvpW0n5HghRrqnrwXCUUl.
 !
 !
 !
+ip ssh version 2
+ip domain-name projeto.local
+!
+username netadmin secret 5 $1$mERr$ZrZlmmrM2RIGbxD4a3BUQ1
 !
 !
 !
@@ -80,9 +84,11 @@ banner motd #Acesso reservado a utilizadores autorizados.#
 line con 0
 !
 line vty 0 4
- login
+ login local
+ transport input ssh
 line vty 5 15
- login
+ login local
+ transport input ssh
 !
 !
 !

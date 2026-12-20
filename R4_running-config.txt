@@ -21,6 +21,8 @@ no ipv6 cef
 !
 !
 !
+username netadmin privilege 15 secret 5 $1$mERr$ZrZlmmrM2RIGbxD4a3BUQ1
+!
 !
 license udi pid CISCO2811/K9 sn FTX10173337-
 !
@@ -34,6 +36,8 @@ license udi pid CISCO2811/K9 sn FTX10173337-
 !
 !
 !
+ip ssh version 2
+ip domain-name projeto.local
 !
 !
 spanning-tree mode pvst
@@ -83,7 +87,8 @@ line con 0
 line aux 0
 !
 line vty 0 4
- login
+ login local
+ transport input ssh
 !
 !
 !
