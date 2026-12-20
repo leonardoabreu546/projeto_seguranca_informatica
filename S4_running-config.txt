@@ -6,6 +6,8 @@ no service password-encryption
 !
 hostname S4
 !
+enable secret 5 $1$mERr$WvpW0n5HghRrqnrwXCUUl.
+!
 !
 !
 !
