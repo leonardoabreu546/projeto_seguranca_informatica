@@ -85,6 +85,7 @@ ip route 10.5.5.0 255.255.255.252 10.3.3.2
 ip flow-export version 9
 !
 !
+access-list 10 permit host 192.24.1.10
 !
 banner motd #Acesso reservado a utilizadores autorizados.#
 !
@@ -96,6 +97,7 @@ line con 0
 line aux 0
 !
 line vty 0 4
+ access-class 10 in
  login local
  transport input ssh
 !
