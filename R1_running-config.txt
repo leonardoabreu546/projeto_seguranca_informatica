@@ -15,6 +15,15 @@ enable secret 5 $1$mERr$WvpW0n5HghRrqnrwXCUUl.
 !
 !
 !
+aaa new-model
+!
+aaa authentication login default group radius local 
+!
+!
+!
+!
+!
+!
 !
 no ip cef
 no ipv6 cef
@@ -80,6 +89,8 @@ access-list 10 permit host 192.24.1.10
 !
 banner motd #Acesso reservado a utilizadores autorizados.#
 !
+radius server 192.24.1.10
+ address ipv4 192.24.1.10 auth-port 1645
 !
 !
 !
@@ -89,7 +100,7 @@ line aux 0
 !
 line vty 0 4
  access-class 10 in
- login local
+ login authentication default
  transport input ssh
 !
 !
