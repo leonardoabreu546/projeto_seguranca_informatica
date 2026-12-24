@@ -64,6 +64,7 @@ interface FastEthernet0/0
 !
 interface FastEthernet0/1
  ip address 192.24.2.1 255.255.255.0
+ ip access-group 110 in
  duplex auto
  speed auto
 !
@@ -74,6 +75,7 @@ interface Serial0/0/0
 !
 interface Serial0/0/1
  ip address 10.2.2.2 255.255.255.252
+ ip access-group 111 in
 !
 interface Vlan1
  no ip address
@@ -86,6 +88,18 @@ ip flow-export version 9
 !
 !
 access-list 10 permit host 192.24.1.10
+access-list 110 deny ip 192.24.2.0 0.0.0.255 192.24.1.0 0.0.0.255
+access-list 110 permit tcp 192.24.2.0 0.0.0.255 any eq www
+access-list 110 permit tcp 192.24.2.0 0.0.0.255 any eq 443
+access-list 110 permit udp 192.24.2.0 0.0.0.255 any eq domain
+access-list 110 permit tcp 192.24.2.0 0.0.0.255 any eq domain
+access-list 110 permit tcp 192.24.2.0 0.0.0.255 192.24.3.0 0.0.0.255 eq ftp
+access-list 110 permit tcp 192.24.2.0 0.0.0.255 192.24.3.0 0.0.0.255 eq 20
+access-list 110 permit tcp 192.24.2.0 0.0.0.255 192.24.4.0 0.0.0.255 eq ftp
+access-list 110 permit tcp 192.24.2.0 0.0.0.255 192.24.4.0 0.0.0.255 eq 20
+access-list 110 deny ip 192.24.2.0 0.0.0.255 any
+access-list 111 deny ip 192.24.1.0 0.0.0.255 192.24.2.0 0.0.0.255
+access-list 111 permit ip any any
 !
 banner motd #Acesso reservado a utilizadores autorizados.#
 !
