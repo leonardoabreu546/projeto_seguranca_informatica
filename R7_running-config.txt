@@ -25,6 +25,7 @@ username netadmin privilege 15 secret 5 $1$mERr$ZrZlmmrM2RIGbxD4a3BUQ1
 !
 !
 license udi pid CISCO2911/K9 sn FTX1524F58L-
+license boot module c2900 technology-package securityk9
 !
 !
 !
@@ -42,23 +43,53 @@ ip domain-name projeto.local
 !
 spanning-tree mode pvst
 !
+class-map type inspect match-all INSIDE-TRAFFIC
+ match access-group 121
+class-map type inspect match-all DMZ-WEB
+ match access-group 122
+class-map type inspect match-all OUTSIDE-WEB
+ match access-group 123
+!
+policy-map type inspect INSIDE-TO-OUTSIDE
+ class type inspect INSIDE-TRAFFIC
+  inspect
+!
+policy-map type inspect DMZ-TO-OUTSIDE
+ class type inspect DMZ-WEB
+  inspect
+!
+policy-map type inspect OUTSIDE-TO-DMZ
+ class type inspect OUTSIDE-WEB
+  inspect
 !
 !
 !
+zone security OUTSIDE
+zone security DMZ
+zone security INSIDE
+zone-pair security INSIDE-TO-OUTSIDE source INSIDE destination OUTSIDE
+ service-policy type inspect INSIDE-TO-OUTSIDE
+zone-pair security DMZ-TO-OUTSIDE source DMZ destination OUTSIDE
+ service-policy type inspect DMZ-TO-OUTSIDE
+zone-pair security OUTSIDE-TO-DMZ source OUTSIDE destination DMZ
+ service-policy type inspect OUTSIDE-TO-DMZ
 !
 !
 interface GigabitEthernet0/0
  ip address 10.6.6.1 255.255.255.252
+ zone-member security OUTSIDE
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/1
  ip address 192.24.5.1 255.255.255.0
+ zone-member security INSIDE
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/2
  ip address 172.16.1.1 255.255.255.0
+ zone-member security DMZ
  duplex auto
  speed auto
 !
@@ -83,6 +114,13 @@ ip flow-export version 9
 !
 !
 access-list 10 permit host 192.24.1.10
+access-list 121 permit tcp 192.24.5.0 0.0.0.255 any
+access-list 121 permit udp 192.24.5.0 0.0.0.255 any
+access-list 121 permit icmp 192.24.5.0 0.0.0.255 any
+access-list 122 permit tcp 172.16.1.0 0.0.0.255 any eq www
+access-list 122 permit tcp 172.16.1.0 0.0.0.255 any eq 443
+access-list 123 permit tcp any 172.16.1.0 0.0.0.255 eq www
+access-list 123 permit tcp any 172.16.1.0 0.0.0.255 eq 443
 !
 banner motd #Acesso reservado a utilizadores autorizados.#
 !

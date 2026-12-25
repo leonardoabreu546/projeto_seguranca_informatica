@@ -92,7 +92,6 @@ access-list 110 deny ip 192.24.2.0 0.0.0.255 192.24.1.0 0.0.0.255
 access-list 110 permit tcp 192.24.2.0 0.0.0.255 any eq www
 access-list 110 permit tcp 192.24.2.0 0.0.0.255 any eq 443
 access-list 110 permit udp 192.24.2.0 0.0.0.255 any eq domain
-access-list 110 permit tcp 192.24.2.0 0.0.0.255 any eq domain
 access-list 110 permit tcp 192.24.2.0 0.0.0.255 192.24.3.0 0.0.0.255 eq ftp
 access-list 110 permit tcp 192.24.2.0 0.0.0.255 192.24.3.0 0.0.0.255 eq 20
 access-list 110 permit tcp 192.24.2.0 0.0.0.255 192.24.4.0 0.0.0.255 eq ftp
