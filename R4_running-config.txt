@@ -28,8 +28,21 @@ license udi pid CISCO2811/K9 sn FTX10173337-
 !
 !
 !
+crypto isakmp policy 10
+ encr aes
+ authentication pre-share
+ group 2
+!
+crypto isakmp key TunelSeguro24 address 10.5.5.2
 !
 !
+!
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+!
+crypto map VPN-MAP 10 ipsec-isakmp 
+ set peer 10.5.5.2
+ set transform-set VPN-SET 
+ match address 140
 !
 !
 !
@@ -60,6 +73,7 @@ interface FastEthernet0/1
 !
 interface Serial0/0/0
  ip address 10.4.4.1 255.255.255.252
+ crypto map VPN-MAP
 !
 interface Serial0/0/1
  no ip address
@@ -77,6 +91,7 @@ ip flow-export version 9
 !
 !
 access-list 10 permit host 192.24.1.10
+access-list 140 permit ip 192.24.3.0 0.0.0.255 192.24.4.0 0.0.0.255
 !
 banner motd #Acesso reservado a utilizadores autorizados.#
 !
