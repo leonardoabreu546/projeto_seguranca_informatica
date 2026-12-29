@@ -91,6 +91,7 @@ banner motd #Acesso reservado a utilizadores autorizados.#
 !
 radius server 192.24.1.10
  address ipv4 192.24.1.10 auth-port 1645
+ key RadiusKey24
 !
 !
 !
